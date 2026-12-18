@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas 5 Kriptografi - Risna Handayani</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f6f9; color: #1f2937; line-height: 1.6; padding: 24px 16px; }
+    .container { max-width: 900px; margin: 0 auto; background: #ffffff; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+    header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 28px 24px; text-align: center; }
+    header .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 14px; border-radius: 999px; font-size: 0.85rem; margin-bottom: 10px; }
+    header h1 { font-size: 1.9rem; margin-bottom: 6px; }
+    header p { opacity: 0.92; font-size: 0.95rem; }
+    .identity { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 16px; font-size: 0.92rem; background: rgba(0,0,0,0.18); padding: 10px 16px; border-radius: 10px; }
+    nav { display: flex; border-bottom: 1px solid #e5e7eb; background: #f9fafb; }
+    nav button { flex: 1; padding: 14px 10px; border: none; background: transparent; font-size: 0.95rem; font-weight: 600; color: #4b5563; cursor: pointer; transition: 0.2s; border-bottom: 3px solid transparent; }
+    nav button.active { color: #1d4ed8; border-bottom-color: #1d4ed8; background: #eff6ff; }
+    nav button:hover { background: #eff6ff; }
+    section { display: none; padding: 24px; }
+    section.active { display: block; }
+    h2 { font-size: 1.35rem; color: #1e3a8a; margin-bottom: 14px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+    .card .label { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+    .card .value { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .step-btn { padding: 8px 14px; border: 1px solid #2563eb; background: #fff; color: #1d4ed8; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .step-btn.active, .step-btn:hover { background: #2563eb; color: #fff; }
+    .reset-btn { padding: 8px 14px; border: 1px solid #9ca3af; background: #f3f4f6; color: #374151; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.93rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 8px; text-align: center; }
+    th { background: #1e3a8a; color: #fff; }
+    tr.highlight { background: #dbeafe; font-weight: 600; }
+    .result-box { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px; padding: 16px; text-align: center; margin-top: 16px; }
+    .result-box .title { font-size: 0.85rem; color: #065f46; font-weight: 600; }
+    .result-box .output { font-size: 1.6rem; font-weight: 800; color: #047857; letter-spacing: 3px; margin-top: 4px; }
+    .note-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 12px 16px; margin: 14px 0; font-size: 0.92rem; color: #92400e; }
+    .flow { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 16px; }
+    .flow-node { width: 100%; max-width: 480px; background: #eff6ff; border: 2px solid #2563eb; border-radius: 10px; padding: 12px 16px; text-align: center; font-size: 0.93rem; }
+    .flow-node.start-end { border-radius: 999px; background: #1e3a8a; color: #fff; font-weight: 700; max-width: 200px; }
+    .flow-arrow { font-size: 1.3rem; color: #1e3a8a; font-weight: bold; }
+    footer { text-align: center; padding: 16px; font-size: 0.85rem; color: #64748b; border-top: 1px solid #e5e7eb; background: #f9fafb; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Kriptografi • Tugas 5</div>
+      <h1>Affine Cipher</h1>
+      <p>Implementasi Enkripsi, Dekripsi &amp; Flowchart Algoritma</p>
+      <div class="identity">
+        <span>Nama: <strong>Risna Handayani</strong></span>
+        <span>NIM: <strong>524012011</strong></span>
+        <span>Prodi: <strong>Ilmu Komputer</strong></span>
+      </div>
+    </header>
+
+    <nav>
+      <button class="active" onclick="showTab('enkripsi', this)">1. Proses Enkripsi</button>
+      <button onclick="showTab('dekripsi', this)">2. Proses Dekripsi</button>
+      <button onclick="showTab('flowchart', this)">3. Flowchart Algoritma</button>
+    </nav>
+
+    <!-- TAB 1: ENKRIPSI -->
+    <section id="enkripsi" class="active">
+      <h2>1. Proses Enkripsi (Plainteks &rarr; Cipherteks)</h2>
+      <div class="info-grid">
+        <div class="card">
+          <div class="label">Plainteks Awal</div>
+          <div class="value">UMPAR</div>
+        </div>
+        <div class="card">
+          <div class="label">Kunci (a, b)</div>
+          <div class="value">a = 30, b = 70</div>
+        </div>
+        <div class="card">
+          <div class="label">Rumus Enkripsi</div>
+          <div class="value">C = (30P + 70) mod 26</div>
+        </div>
+      </div>
+
+      <p>Klik tombol huruf di bawah untuk menyorot perhitungan tiap karakter:</p>
+      <div class="btn-group">
+        <button class="step-btn" onclick="highlightRow('enc', 0, this)">1. Huruf U</button>
+        <button class="step-btn" onclick="highlightRow('enc', 1, this)">2. Huruf M</button>
+        <button class="step-btn" onclick="highlightRow('enc', 2, this)">3. Huruf P</button>
+        <button class="step-btn" onclick="highlightRow('enc', 3, this)">4. Huruf A</button>
+        <button class="step-btn" onclick="highlightRow('enc', 4, this)">5. Huruf R</button>
+        <button class="reset-btn" onclick="resetTable('enc')">Reset</button>
+      </div>
+
+      <table id="table-enc">
+        <thead>
+          <tr>
+            <th>Huruf (P)</th>
+            <th>Nilai P</th>
+            <th>Perhitungan (30P + 70) mod 26</th>
+            <th>Hasil (C)</th>
+            <th>Cipherteks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>U</td><td>20</td><td>(30 &times; 20 + 70) mod 26 = 670 mod 26</td><td>20</td><td><strong>U</strong></td></tr>
+          <tr><td>M</td><td>12</td><td>(30 &times; 12 + 70) mod 26 = 430 mod 26</td><td>14</td><td><strong>O</strong></td></tr>
+          <tr><td>P</td><td>15</td><td>(30 &times; 15 + 70) mod 26 = 520 mod 26</td><td>0</td><td><strong>A</strong></td></tr>
+          <tr><td>A</td><td>0</td><td>(30 &times; 0 + 70) mod 26 = 70 mod 26</td><td>18</td><td><strong>S</strong></td></tr>
+          <tr><td>R</td><td>17</td><td>(30 &times; 17 + 70) mod 26 = 580 mod 26</td><td>8</td><td><strong>I</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="result-box">
+        <div class="title">Hasil Akhir Cipherteks</div>
+        <div class="output">UOASI</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DEKRIPSI -->
+    <section id="dekripsi">
+      <h2>2. Proses Dekripsi (Cipherteks &rarr; Plainteks)</h2>
+      <div class="note-box">
+        <strong>Catatan Kunci Invers (a<sup>-1</sup>):</strong><br />
+        Karena <strong>FPB(30, 26) = 2</strong> (tidak koprima dengan 26), persamaan enkripsi dibagi 2 sehingga bekerja pada <strong>modulo 13</strong>:<br />
+        <code>15P &equiv; (C - 70) / 2 (mod 13)</code><br />
+        Invers dari 15 mod 13 adalah <strong>7</strong> karena <code>15 &times; 7 = 105 &equiv; 1 (mod 13)</code>.<br />
+        Rumus dekripsi: <strong>P = 7 &times; ((C - 70) / 2) mod 13</strong>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Huruf (C)</th>
+            <th>Nilai C</th>
+            <th>Perhitungan 7 &times; ((C - 70) / 2) mod 13</th>
+            <th>Kandidat (+13)</th>
+            <th>Plainteks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>U</td><td>20</td><td>7 &times; (-25) mod 13 = -175 mod 13 = 7</td><td>7 (H) atau 20 (U)</td><td><strong>U</strong></td></tr>
+          <tr><td>O</td><td>14</td><td>7 &times; (-28) mod 13 = -196 mod 13 = 12</td><td>12 (M) atau 25 (Z)</td><td><strong>M</strong></td></tr>
+          <tr><td>A</td><td>0</td><td>7 &times; (-35) mod 13 = -245 mod 13 = 2</td><td>2 (C) atau 15 (P)</td><td><strong>P</strong></td></tr>
+          <tr><td>S</td><td>18</td><td>7 &times; (-26) mod 13 = -182 mod 13 = 0</td><td>0 (A) atau 13 (N)</td><td><strong>A</strong></td></tr>
+          <tr><td>I</td><td>8</td><td>7 &times; (-31) mod 13 = -217 mod 13 = 4</td><td>4 (E) atau 17 (R)</td><td><strong>R</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="result-box">
+        <div class="title">Hasil Akhir Dekripsi</div>
+        <div class="output">UMPAR</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FLOWCHART -->
+    <section id="flowchart">
+      <h2>3. Flowchart Affine Cipher — Risna Handayani</h2>
+      <div class="flow">
+        <div class="flow-node start-end">MULAI</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node">Input Plainteks: <strong>UMPAR</strong><br />Kunci: <strong>a = 30, b = 70</strong></div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node">Konversi huruf ke angka (A=0 &hellip; Z=25)<br />U=20, M=12, P=15, A=0, R=17</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node">Hitung Enkripsi:<br /><strong>C = (30P + 70) mod 26</strong></div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node">Hasil Cipherteks: <strong>UOASI</strong></div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node">Cek FPB(30, 26) = 2 &rarr; Sederhanakan ke <strong>mod 13</strong><br />Cari invers: 15 &times; 7 &equiv; 1 (mod 13), maka <strong>a<sup>-1</sup> = 7</strong></div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node">Hitung Dekripsi:<br /><strong>P = 7 &times; ((C - 70) / 2) mod 13</strong><br />Pilih kandidat huruf yang sesuai</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node">Hasil Plainteks: <strong>UMPAR</strong></div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node start-end">SELESAI</div>
+      </div>
+    </section>
+
+    <footer>
+      Tugas 5 Kriptografi &bull; Risna Handayani (524012011) &bull; Ilmu Komputer
+    </footer>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function highlightRow(tableKey, index, btn) {
+      const rows = document.querySelectorAll(`#table-${tableKey} tbody tr`);
+      rows.forEach((r, i) => r.classList.toggle('highlight', i === index));
+      btn.parentElement.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function resetTable(tableKey) {
+      document.querySelectorAll(`#table-${tableKey} tbody tr`).forEach(r => r.classList.remove('highlight'));
+      document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+    }
+  </script>
+</body>
+</html>
